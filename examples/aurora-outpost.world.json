@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "world_id": "aurora-outpost",
+  "seed": 42,
+  "rows": 3,
+  "columns": 4,
+  "spacing": 3.5,
+  "min_height": 1.4,
+  "max_height": 4.5
+}
