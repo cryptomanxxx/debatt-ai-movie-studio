@@ -23,6 +23,8 @@ def render(output):
     scene.render.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.samples = 8
+    # Ubuntu's Blender build may omit OpenImageDenoise; no denoiser is needed for this test.
+    scene.cycles.use_denoising = False
     scene.cycles.seed = 42
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 2
@@ -76,6 +78,7 @@ def render(output):
         "device": scene.cycles.device,
         "threads": scene.render.threads,
         "samples": scene.cycles.samples,
+        "denoising": scene.cycles.use_denoising,
         "width": 160,
         "height": 90,
         "render_seconds": round(elapsed, 3),
