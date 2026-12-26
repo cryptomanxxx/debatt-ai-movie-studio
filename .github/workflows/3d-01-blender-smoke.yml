@@ -1,0 +1,36 @@
+name: 3D-01 Blender CPU smoke test
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/3d-01-blender-smoke.yml'
+      - 'movie_studio/blender_smoke.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install distribution Blender package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Render and validate one tiny CPU frame
+        timeout-minutes: 3
+        run: |
+          python3 -m py_compile movie_studio/blender_smoke.py
+          blender --background --factory-startup --python-exit-code 1 \
+            --python movie_studio/blender_smoke.py -- --output "$RUNNER_TEMP/3d-01.png"
+          test -s "$RUNNER_TEMP/3d-01.png"
