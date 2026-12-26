@@ -1,0 +1,43 @@
+name: 3D-02 Procedural world integration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/3d-02-procedural-world.yml'
+      - 'movie_studio/world_manifest.py'
+      - 'movie_studio/blender_world.py'
+      - 'examples/aurora-outpost.world.json'
+      - 'tests/test_world_manifest.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: procedural-world-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  world:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate versioned world manifest
+        run: python3 -m unittest discover -s tests -p test_world_manifest.py -v
+      - name: Install distribution Blender package
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender
+          blender --version
+      - name: Build, persist, reopen and render one world preview
+        timeout-minutes: 3
+        run: |
+          blender --background --factory-startup --python-exit-code 1 \
+            --python movie_studio/blender_world.py -- \
+            --manifest examples/aurora-outpost.world.json --output-dir "$RUNNER_TEMP/aurora-outpost"
+          test -s "$RUNNER_TEMP/aurora-outpost/world.blend"
+          test -s "$RUNNER_TEMP/aurora-outpost/preview.png"
+          cat "$RUNNER_TEMP/aurora-outpost/report.json"

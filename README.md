@@ -14,7 +14,12 @@ implementing reusable worlds, characters and animation. GitHub Actions is
 not a general-purpose render farm; longer film production remains a research
 goal subject to suitable authorized zero-cost resources.
 
-See the [3D roadmap and smoke test](docs/agentic-3d-filmmaking.md).
+**3D-02** adds Aurora Outpost, an original reusable 3D environment
+generated from a bounded, versioned JSON manifest. Blender saves and reopens
+an editable project and renders a single verified CPU preview; this is a
+software test, not film production.
+
+See the [3D roadmap, smoke test and world reproduction](docs/agentic-3d-filmmaking.md).
 
 ## Milestone 1: offline-first proof of concept
 
