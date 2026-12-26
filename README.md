@@ -1,6 +1,21 @@
 # Debatt-AI-Movie-Studio
 An open-source AI filmmaking research platform for automated screenplay generation, multi-scene video production, GPU orchestration, and long-form movie creation using LTX-2.5 and other open-weight generative models.
 
+## Primary development track: Agentic 3D Filmmaking & Procedural World Generation
+
+The new track explores reusable, editable procedural 3D scenes using Blender,
+Python and agent-authored code. It does not use Kaggle or paid compute.
+The earlier video-generation research below remains available and unchanged.
+
+**3D-01** introduces a bounded Blender CPU software integration test on a
+standard public GitHub Actions runner. It renders and verifies one tiny PNG,
+not an AI film. The goal is to establish a working foundation before
+implementing reusable worlds, characters and animation. GitHub Actions is
+not a general-purpose render farm; longer film production remains a research
+goal subject to suitable authorized zero-cost resources.
+
+See the [3D roadmap and smoke test](docs/agentic-3d-filmmaking.md).
+
 ## Milestone 1: offline-first proof of concept
 
 The initial pipeline **does not generate video, invoke LTX, contact Hugging Face, or consume GPU credits**. It converts newline-separated shot descriptions into an ordered scene plan, estimates compute needs from an explicitly supplied rate, and can assemble pre-existing local MP4 clips.
